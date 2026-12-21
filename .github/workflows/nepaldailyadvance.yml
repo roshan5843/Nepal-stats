@@ -78,9 +78,16 @@
 name: Nepal Advance Boxoffice Scraper + MongoDB Sync
 
 on:
+  workflow_dispatch:
+    inputs:
+      date_code:
+        description: "Force a date (YYYYMMDD). Leave empty to use the rotation."
+        required: false
+        default: ""
+  repository_dispatch:
+    types: [run-advance-scrapee]
   schedule:
-    - cron: "0 */2 * * *"   # ⏰ Runs every 3 hours
-  workflow_dispatch:        # ✅ Manual run allowed
+    - cron: "17 */2 * * *"
   
 # ✅ REQUIRED for git push
 permissions:
