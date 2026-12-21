@@ -78,9 +78,17 @@
 name: Nepal Boxoffice Scraper + MongoDB Sync
 
 on:
+  workflow_dispatch:
+    inputs:
+      retry:
+        description: "Internal retry counter (leave empty)"
+        required: false
+        default: "0"
+  repository_dispatch:
+    types: [run-daily-nepal]
   schedule:
-    - cron: "*/45 * * * *"   # ⏰ every 45 minutes
-  workflow_dispatch:      # manual run
+    - cron: "17 * * * *"    # fallback only — external cron is primary
+
 
 # ✅ REQUIRED for git push
 permissions:
