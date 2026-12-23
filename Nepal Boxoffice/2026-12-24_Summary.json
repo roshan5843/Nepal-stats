@@ -1,1 +1,45 @@
-[]
+[
+  {
+    "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+    "movie_name": "King",
+    "total_shows": 3,
+    "seats": 413,
+    "sold": 189,
+    "reserved": 4,
+    "available": 220,
+    "housefull": 0,
+    "fastfilling": 2,
+    "venues": [
+      {
+        "venue": "one-cinemas-new-baneshwor",
+        "total_shows": 1,
+        "seats": 67,
+        "sold": 49,
+        "reserved": 0,
+        "available": 18,
+        "housefull": 0,
+        "fastfilling": 1
+      },
+      {
+        "venue": "qs-cinemas",
+        "total_shows": 1,
+        "seats": 182,
+        "sold": 91,
+        "reserved": 0,
+        "available": 91,
+        "housefull": 0,
+        "fastfilling": 1
+      },
+      {
+        "venue": "ranjana-cineplex",
+        "total_shows": 1,
+        "seats": 164,
+        "sold": 49,
+        "reserved": 4,
+        "available": 111,
+        "housefull": 0,
+        "fastfilling": 0
+      }
+    ]
+  }
+]
