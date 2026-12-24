@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "lastUpdated": "03:35 AM, 25 December 2026",
+  "lastUpdated": "04:25 AM, 25 December 2026",
   "shows": [
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -4121,11 +4121,11 @@
       "date": "2026-12-26T12:30:00+05:45",
       "time": "",
       "seats": 133,
-      "sold": 96,
+      "sold": 98,
       "reserved": 0,
-      "available": 37,
-      "gross": 40980,
-      "occupancy_percent": 72.18
+      "available": 35,
+      "gross": 41740,
+      "occupancy_percent": 73.68
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -4656,16 +4656,18 @@
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "shw_QzDq1N3iosLiXiqU4ksfSa:central-multiplex",
-      "venue": "central-multiplex",
-      "theatre": "Central Multiplex - Screen 1",
-      "date": "2026-12-26T09:45:00+05:45",
-      "time": "",
-      "seats": 230,
-      "sold": 22,
-      "reserved": 6,
-      "available": 202,
-      "gross": 5870,
-      "occupancy_percent": 12.17
+      "venue": null,
+      "theatre": null,
+      "date": "2026-12-26",
+      "time": null,
+      "seats": 0,
+      "sold": 0,
+      "reserved": 0,
+      "available": 0,
+      "gross": 0,
+      "occupancy_percent": 0,
+      "error": "HTTP 429",
+      "skipped": true
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
