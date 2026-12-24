@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "lastUpdated": "09:34 AM, 24 December 2026",
+  "lastUpdated": "10:33 AM, 24 December 2026",
   "shows": [
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2049,16 +2049,18 @@
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "b7f98146-e045-4cf0-b877-219cc5160cb1:ini-lotse-ktm",
-      "venue": "ini-lotse-ktm",
-      "theatre": "iNi Lotse - Audi - 2",
-      "date": "2026-12-24T11:00:00+05:45",
-      "time": "",
-      "seats": 240,
-      "sold": 3,
+      "venue": null,
+      "theatre": null,
+      "date": "2026-12-24",
+      "time": null,
+      "seats": 0,
+      "sold": 0,
       "reserved": 0,
-      "available": 237,
-      "gross": 1230,
-      "occupancy_percent": 1.25
+      "available": 0,
+      "gross": 0,
+      "occupancy_percent": 0,
+      "error": "400 Client Error: Bad Request for url: https://khalti.com/api/v2/service/use/movie/showinfo-v2/",
+      "skipped": true
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2069,11 +2071,11 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 177,
-      "sold": 24,
+      "sold": 27,
       "reserved": 0,
-      "available": 153,
-      "gross": 11040,
-      "occupancy_percent": 13.56
+      "available": 150,
+      "gross": 12420,
+      "occupancy_percent": 15.25
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2084,11 +2086,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 203,
-      "sold": 104,
-      "reserved": 0,
-      "available": 99,
-      "gross": 49400,
-      "occupancy_percent": 51.23
+      "sold": 114,
+      "reserved": 3,
+      "available": 86,
+      "gross": 55575,
+      "occupancy_percent": 57.64
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2099,11 +2101,11 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 198,
-      "sold": 73,
-      "reserved": 19,
-      "available": 106,
-      "gross": 44160,
-      "occupancy_percent": 46.46
+      "sold": 88,
+      "reserved": 0,
+      "available": 110,
+      "gross": 42240,
+      "occupancy_percent": 44.44
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2114,11 +2116,11 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 180,
-      "sold": 78,
+      "sold": 105,
       "reserved": 8,
-      "available": 94,
-      "gross": 48160,
-      "occupancy_percent": 47.78
+      "available": 67,
+      "gross": 63280,
+      "occupancy_percent": 62.78
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2129,11 +2131,11 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 285,
-      "sold": 8,
-      "reserved": 4,
-      "available": 273,
-      "gross": 4200,
-      "occupancy_percent": 4.21
+      "sold": 17,
+      "reserved": 8,
+      "available": 260,
+      "gross": 8750,
+      "occupancy_percent": 8.77
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2144,11 +2146,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 136,
-      "sold": 39,
-      "reserved": 0,
-      "available": 97,
-      "gross": 18000,
-      "occupancy_percent": 28.68
+      "sold": 58,
+      "reserved": 2,
+      "available": 76,
+      "gross": 27240,
+      "occupancy_percent": 44.12
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2159,11 +2161,11 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 268,
-      "sold": 44,
-      "reserved": 0,
-      "available": 224,
-      "gross": 16720,
-      "occupancy_percent": 16.42
+      "sold": 53,
+      "reserved": 3,
+      "available": 212,
+      "gross": 21280,
+      "occupancy_percent": 20.9
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2174,11 +2176,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 256,
-      "sold": 47,
-      "reserved": 1,
-      "available": 208,
-      "gross": 23520,
-      "occupancy_percent": 18.75
+      "sold": 57,
+      "reserved": 0,
+      "available": 199,
+      "gross": 27930,
+      "occupancy_percent": 22.27
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2189,11 +2191,11 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 309,
-      "sold": 17,
+      "sold": 25,
       "reserved": 63,
-      "available": 229,
-      "gross": 24000,
-      "occupancy_percent": 25.89
+      "available": 221,
+      "gross": 26400,
+      "occupancy_percent": 28.48
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2204,26 +2206,28 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 247,
-      "sold": 168,
-      "reserved": 18,
-      "available": 61,
-      "gross": 104560,
-      "occupancy_percent": 75.3
+      "sold": 180,
+      "reserved": 3,
+      "available": 64,
+      "gross": 103000,
+      "occupancy_percent": 74.09
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "56c824fa-2834-42ed-ba43-742ee1b41f4a:ini-qbox-butwal",
-      "venue": "ini-qbox-butwal",
-      "theatre": "iNi Butwal - Audi - 2",
-      "date": "2026-12-24T11:00:00+05:45",
-      "time": "",
-      "seats": 196,
-      "sold": 83,
+      "venue": null,
+      "theatre": null,
+      "date": "2026-12-24",
+      "time": null,
+      "seats": 0,
+      "sold": 0,
       "reserved": 0,
-      "available": 113,
-      "gross": 29050,
-      "occupancy_percent": 42.35
+      "available": 0,
+      "gross": 0,
+      "occupancy_percent": 0,
+      "error": "400 Client Error: Bad Request for url: https://khalti.com/api/v2/service/use/movie/showinfo-v2/",
+      "skipped": true
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2234,11 +2238,11 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 240,
-      "sold": 19,
+      "sold": 24,
       "reserved": 0,
-      "available": 221,
-      "gross": 5890,
-      "occupancy_percent": 7.92
+      "available": 216,
+      "gross": 7440,
+      "occupancy_percent": 10.0
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2249,11 +2253,11 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 217,
-      "sold": 58,
-      "reserved": 5,
-      "available": 154,
-      "gross": 28100,
-      "occupancy_percent": 29.03
+      "sold": 102,
+      "reserved": 6,
+      "available": 109,
+      "gross": 47100,
+      "occupancy_percent": 49.77
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2264,28 +2268,26 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 288,
-      "sold": 21,
-      "reserved": 0,
-      "available": 267,
-      "gross": 4200,
-      "occupancy_percent": 7.29
+      "sold": 33,
+      "reserved": 2,
+      "available": 253,
+      "gross": 7000,
+      "occupancy_percent": 12.15
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "725500:elite-cinemas",
-      "venue": null,
-      "theatre": null,
-      "date": "2026-12-24",
-      "time": null,
-      "seats": 0,
-      "sold": 0,
-      "reserved": 0,
-      "available": 0,
-      "gross": 0,
-      "occupancy_percent": 0,
-      "error": "HTTP 429",
-      "skipped": true
+      "venue": "elite-cinemas",
+      "theatre": "Elite Cinemas - Hall-1",
+      "date": "2026-12-24T11:30:00+05:45",
+      "time": "",
+      "seats": 214,
+      "sold": 61,
+      "reserved": 22,
+      "available": 131,
+      "gross": 25200,
+      "occupancy_percent": 38.79
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2296,11 +2298,11 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 180,
-      "sold": 3,
+      "sold": 18,
       "reserved": 0,
-      "available": 177,
-      "gross": 1200,
-      "occupancy_percent": 1.67
+      "available": 162,
+      "gross": 7200,
+      "occupancy_percent": 10.0
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2311,28 +2313,26 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 169,
-      "sold": 8,
-      "reserved": 9,
-      "available": 152,
-      "gross": 5100,
-      "occupancy_percent": 10.06
+      "sold": 13,
+      "reserved": 7,
+      "available": 149,
+      "gross": 6000,
+      "occupancy_percent": 11.83
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "4779:pathivara-cine-plaza",
-      "venue": null,
-      "theatre": null,
-      "date": "2026-12-24",
-      "time": null,
-      "seats": 0,
-      "sold": 0,
-      "reserved": 0,
-      "available": 0,
-      "gross": 0,
-      "occupancy_percent": 0,
-      "error": "HTTP 429",
-      "skipped": true
+      "venue": "pathivara-cine-plaza",
+      "theatre": "Pathivara Cineplaza - Birtamode - Hall-A",
+      "date": "2026-12-24T11:30:00+05:45",
+      "time": "",
+      "seats": 268,
+      "sold": 62,
+      "reserved": 9,
+      "available": 197,
+      "gross": 21570,
+      "occupancy_percent": 26.49
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2343,26 +2343,28 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 292,
-      "sold": 9,
+      "sold": 12,
       "reserved": 0,
-      "available": 283,
-      "gross": 2700,
-      "occupancy_percent": 3.08
+      "available": 280,
+      "gross": 3600,
+      "occupancy_percent": 4.11
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "2b4e33dd-1392-4859-a7c2-d1b4b10209db:ini-bhairahawa-bhatbhateni",
-      "venue": "ini-bhairahawa-bhatbhateni",
-      "theatre": "iNi BBSM Bhairahawa - Audi - 2",
-      "date": "2026-12-24T11:00:00+05:45",
-      "time": "",
-      "seats": 198,
-      "sold": 116,
+      "venue": null,
+      "theatre": null,
+      "date": "2026-12-24",
+      "time": null,
+      "seats": 0,
+      "sold": 0,
       "reserved": 0,
-      "available": 82,
-      "gross": 46400,
-      "occupancy_percent": 58.59
+      "available": 0,
+      "gross": 0,
+      "occupancy_percent": 0,
+      "error": "400 Client Error: Bad Request for url: https://khalti.com/api/v2/service/use/movie/showinfo-v2/",
+      "skipped": true
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2374,27 +2376,25 @@
       "time": "",
       "seats": 169,
       "sold": 8,
-      "reserved": 34,
-      "available": 127,
-      "gross": 18900,
-      "occupancy_percent": 24.85
+      "reserved": 32,
+      "available": 129,
+      "gross": 18100,
+      "occupancy_percent": 23.67
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "210527:qfx-one-stop-mall",
-      "venue": null,
-      "theatre": null,
-      "date": "2026-12-24",
-      "time": null,
-      "seats": 0,
-      "sold": 0,
-      "reserved": 0,
-      "available": 0,
-      "gross": 0,
-      "occupancy_percent": 0,
-      "error": "HTTP 429",
-      "skipped": true
+      "venue": "qfx-one-stop-mall",
+      "theatre": "QFX One Stop, Birtamod - AUDI 2",
+      "date": "2026-12-24T11:15:00+05:45",
+      "time": "",
+      "seats": 133,
+      "sold": 82,
+      "reserved": 1,
+      "available": 50,
+      "gross": 26720,
+      "occupancy_percent": 62.41
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -2405,11 +2405,11 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 250,
-      "sold": 20,
+      "sold": 27,
       "reserved": 0,
-      "available": 230,
-      "gross": 11400,
-      "occupancy_percent": 8.0
+      "available": 223,
+      "gross": 15390,
+      "occupancy_percent": 10.8
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -2420,11 +2420,11 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 183,
-      "sold": 50,
-      "reserved": 2,
-      "available": 131,
-      "gross": 24960,
-      "occupancy_percent": 28.42
+      "sold": 61,
+      "reserved": 0,
+      "available": 122,
+      "gross": 29280,
+      "occupancy_percent": 33.33
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -2435,11 +2435,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 110,
-      "sold": 16,
+      "sold": 17,
       "reserved": 0,
-      "available": 94,
-      "gross": 7680,
-      "occupancy_percent": 14.55
+      "available": 93,
+      "gross": 8160,
+      "occupancy_percent": 15.45
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -2450,11 +2450,11 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 165,
-      "sold": 18,
+      "sold": 21,
       "reserved": 0,
-      "available": 147,
-      "gross": 9720,
-      "occupancy_percent": 10.91
+      "available": 144,
+      "gross": 11340,
+      "occupancy_percent": 12.73
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -2465,11 +2465,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 207,
-      "sold": 60,
-      "reserved": 8,
-      "available": 139,
-      "gross": 44160,
-      "occupancy_percent": 32.85
+      "sold": 73,
+      "reserved": 15,
+      "available": 119,
+      "gross": 56160,
+      "occupancy_percent": 42.51
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -2480,11 +2480,11 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 214,
-      "sold": 27,
-      "reserved": 11,
-      "available": 176,
-      "gross": 15200,
-      "occupancy_percent": 17.76
+      "sold": 33,
+      "reserved": 12,
+      "available": 169,
+      "gross": 18000,
+      "occupancy_percent": 21.03
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -2495,11 +2495,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 176,
-      "sold": 28,
+      "sold": 34,
       "reserved": 0,
-      "available": 148,
-      "gross": 15780,
-      "occupancy_percent": 15.91
+      "available": 142,
+      "gross": 18840,
+      "occupancy_percent": 19.32
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -2510,11 +2510,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 359,
-      "sold": 19,
+      "sold": 24,
       "reserved": 0,
-      "available": 340,
-      "gross": 10020,
-      "occupancy_percent": 5.29
+      "available": 335,
+      "gross": 12520,
+      "occupancy_percent": 6.69
     },
     {
       "movie_id": "fLDzpcBm7dixy2DJKi2UEm",
@@ -2540,11 +2540,11 @@
       "date": "2026-12-24T11:30:00+05:45",
       "time": "",
       "seats": 98,
-      "sold": 7,
+      "sold": 9,
       "reserved": 0,
-      "available": 91,
-      "gross": 2100,
-      "occupancy_percent": 7.14
+      "available": 89,
+      "gross": 2700,
+      "occupancy_percent": 9.18
     },
     {
       "movie_id": "fLDzpcBm7dixy2DJKi2UEm",
@@ -2555,11 +2555,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 259,
-      "sold": 23,
-      "reserved": 0,
-      "available": 236,
-      "gross": 11710,
-      "occupancy_percent": 8.88
+      "sold": 29,
+      "reserved": 6,
+      "available": 224,
+      "gross": 17590,
+      "occupancy_percent": 13.51
     },
     {
       "movie_id": "fLDzpcBm7dixy2DJKi2UEm",
@@ -2570,11 +2570,11 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 248,
-      "sold": 23,
+      "sold": 26,
       "reserved": 0,
-      "available": 225,
-      "gross": 10680,
-      "occupancy_percent": 9.27
+      "available": 222,
+      "gross": 12000,
+      "occupancy_percent": 10.48
     },
     {
       "movie_id": "9wxY84FMNU6pjAPjZJQGU4",
@@ -2586,10 +2586,10 @@
       "time": "",
       "seats": 240,
       "sold": 5,
-      "reserved": 1,
-      "available": 234,
-      "gross": 2400,
-      "occupancy_percent": 2.5
+      "reserved": 2,
+      "available": 233,
+      "gross": 2800,
+      "occupancy_percent": 2.92
     },
     {
       "movie_id": "9wxY84FMNU6pjAPjZJQGU4",
@@ -2600,11 +2600,11 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 132,
-      "sold": 19,
+      "sold": 20,
       "reserved": 0,
-      "available": 113,
-      "gross": 5700,
-      "occupancy_percent": 14.39
+      "available": 112,
+      "gross": 6000,
+      "occupancy_percent": 15.15
     },
     {
       "movie_id": "9wxY84FMNU6pjAPjZJQGU4",
@@ -2615,11 +2615,11 @@
       "date": "2026-12-24T11:15:00+05:45",
       "time": "",
       "seats": 190,
-      "sold": 2,
+      "sold": 4,
       "reserved": 17,
-      "available": 171,
-      "gross": 5700,
-      "occupancy_percent": 10.0
+      "available": 169,
+      "gross": 6560,
+      "occupancy_percent": 11.05
     },
     {
       "movie_id": "9wxY84FMNU6pjAPjZJQGU4",
@@ -2630,11 +2630,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 143,
-      "sold": 31,
+      "sold": 34,
       "reserved": 0,
-      "available": 112,
-      "gross": 11780,
-      "occupancy_percent": 21.68
+      "available": 109,
+      "gross": 12920,
+      "occupancy_percent": 23.78
     },
     {
       "movie_id": "9wxY84FMNU6pjAPjZJQGU4",
@@ -2645,11 +2645,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 192,
-      "sold": 4,
+      "sold": 6,
       "reserved": 0,
-      "available": 188,
-      "gross": 1400,
-      "occupancy_percent": 2.08
+      "available": 186,
+      "gross": 2100,
+      "occupancy_percent": 3.12
     },
     {
       "movie_id": "S9ovFg9p57NZ8pr2podzFx",
@@ -2675,11 +2675,11 @@
       "date": "2026-12-24T11:00:00+05:45",
       "time": "",
       "seats": 44,
-      "sold": 0,
+      "sold": 2,
       "reserved": 0,
-      "available": 44,
-      "gross": 0,
-      "occupancy_percent": 0.0
+      "available": 42,
+      "gross": 880,
+      "occupancy_percent": 4.55
     },
     {
       "movie_id": "7D9kTNJL2ANba6mNUCGnGH",
@@ -2691,10 +2691,10 @@
       "time": "",
       "seats": 122,
       "sold": 0,
-      "reserved": 0,
-      "available": 122,
-      "gross": 0,
-      "occupancy_percent": 0.0
+      "reserved": 1,
+      "available": 121,
+      "gross": 250,
+      "occupancy_percent": 0.82
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2705,11 +2705,11 @@
       "date": "2026-12-24T11:45:00+05:45",
       "time": "",
       "seats": 519,
-      "sold": 192,
-      "reserved": 0,
-      "available": 327,
-      "gross": 106220,
-      "occupancy_percent": 36.99
+      "sold": 228,
+      "reserved": 4,
+      "available": 287,
+      "gross": 127240,
+      "occupancy_percent": 44.7
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2720,11 +2720,11 @@
       "date": "2026-12-24T11:45:00+05:45",
       "time": "",
       "seats": 181,
-      "sold": 24,
-      "reserved": 0,
-      "available": 157,
-      "gross": 7200,
-      "occupancy_percent": 13.26
+      "sold": 32,
+      "reserved": 2,
+      "available": 147,
+      "gross": 10200,
+      "occupancy_percent": 18.78
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2735,11 +2735,11 @@
       "date": "2026-12-24T11:45:00+05:45",
       "time": "",
       "seats": 258,
-      "sold": 26,
+      "sold": 28,
       "reserved": 0,
-      "available": 232,
-      "gross": 6800,
-      "occupancy_percent": 10.08
+      "available": 230,
+      "gross": 7600,
+      "occupancy_percent": 10.85
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2750,11 +2750,11 @@
       "date": "2026-12-24T11:45:00+05:45",
       "time": "",
       "seats": 213,
-      "sold": 17,
-      "reserved": 0,
-      "available": 196,
-      "gross": 4760,
-      "occupancy_percent": 7.98
+      "sold": 21,
+      "reserved": 4,
+      "available": 188,
+      "gross": 7000,
+      "occupancy_percent": 11.74
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2765,11 +2765,11 @@
       "date": "2026-12-24T11:45:00+05:45",
       "time": "",
       "seats": 117,
-      "sold": 103,
+      "sold": 105,
       "reserved": 2,
-      "available": 12,
-      "gross": 36500,
-      "occupancy_percent": 89.74
+      "available": 10,
+      "gross": 37600,
+      "occupancy_percent": 91.45
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2780,11 +2780,11 @@
       "date": "2026-12-24T11:45:00+05:45",
       "time": "",
       "seats": 126,
-      "sold": 48,
-      "reserved": 3,
-      "available": 75,
-      "gross": 20800,
-      "occupancy_percent": 40.48
+      "sold": 54,
+      "reserved": 5,
+      "available": 67,
+      "gross": 24400,
+      "occupancy_percent": 46.83
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2795,28 +2795,26 @@
       "date": "2026-12-24T11:45:00+05:45",
       "time": "",
       "seats": 196,
-      "sold": 136,
+      "sold": 142,
       "reserved": 0,
-      "available": 60,
-      "gross": 66480,
-      "occupancy_percent": 69.39
+      "available": 54,
+      "gross": 69060,
+      "occupancy_percent": 72.45
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "210313:qfx-cineflix-itahari",
-      "venue": null,
-      "theatre": null,
-      "date": "2026-12-24",
-      "time": null,
-      "seats": 0,
-      "sold": 0,
-      "reserved": 0,
-      "available": 0,
-      "gross": 0,
-      "occupancy_percent": 0,
-      "error": "HTTP 429",
-      "skipped": true
+      "venue": "qfx-cineflix-itahari",
+      "theatre": "QFX Cineflix, Itahari - Audi 1",
+      "date": "2026-12-24T11:45:00+05:45",
+      "time": "",
+      "seats": 134,
+      "sold": 73,
+      "reserved": 2,
+      "available": 59,
+      "gross": 23900,
+      "occupancy_percent": 55.97
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2887,11 +2885,11 @@
       "date": "2026-12-24T11:45:00+05:45",
       "time": "",
       "seats": 118,
-      "sold": 41,
-      "reserved": 1,
-      "available": 76,
-      "gross": 7350,
-      "occupancy_percent": 35.59
+      "sold": 52,
+      "reserved": 5,
+      "available": 61,
+      "gross": 9975,
+      "occupancy_percent": 48.31
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2902,11 +2900,11 @@
       "date": "2026-12-24T12:45:00+05:45",
       "time": "",
       "seats": 164,
-      "sold": 35,
-      "reserved": 0,
-      "available": 129,
-      "gross": 14000,
-      "occupancy_percent": 21.34
+      "sold": 36,
+      "reserved": 5,
+      "available": 123,
+      "gross": 16400,
+      "occupancy_percent": 25.0
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2917,11 +2915,11 @@
       "date": "2026-12-24T12:00:00+05:45",
       "time": "",
       "seats": 263,
-      "sold": 81,
-      "reserved": 29,
-      "available": 153,
-      "gross": 58095,
-      "occupancy_percent": 41.83
+      "sold": 104,
+      "reserved": 16,
+      "available": 143,
+      "gross": 62235,
+      "occupancy_percent": 45.63
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2947,11 +2945,11 @@
       "date": "2026-12-24T12:00:00+05:45",
       "time": "",
       "seats": 222,
-      "sold": 71,
+      "sold": 82,
       "reserved": 0,
-      "available": 151,
-      "gross": 31240,
-      "occupancy_percent": 31.98
+      "available": 140,
+      "gross": 36080,
+      "occupancy_percent": 36.94
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2962,11 +2960,11 @@
       "date": "2026-12-24T12:15:00+05:45",
       "time": "",
       "seats": 177,
-      "sold": 101,
-      "reserved": 5,
-      "available": 71,
-      "gross": 52940,
-      "occupancy_percent": 59.89
+      "sold": 106,
+      "reserved": 10,
+      "available": 61,
+      "gross": 57430,
+      "occupancy_percent": 65.54
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2977,11 +2975,11 @@
       "date": "2026-12-24T12:30:00+05:45",
       "time": "",
       "seats": 133,
-      "sold": 113,
-      "reserved": 5,
-      "available": 15,
-      "gross": 50340,
-      "occupancy_percent": 88.72
+      "sold": 116,
+      "reserved": 6,
+      "available": 11,
+      "gross": 51860,
+      "occupancy_percent": 91.73
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -2992,11 +2990,11 @@
       "date": "2026-12-24T12:00:00+05:45",
       "time": "",
       "seats": 199,
-      "sold": 50,
-      "reserved": 0,
-      "available": 149,
-      "gross": 16500,
-      "occupancy_percent": 25.13
+      "sold": 73,
+      "reserved": 2,
+      "available": 124,
+      "gross": 24750,
+      "occupancy_percent": 37.69
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -3007,11 +3005,11 @@
       "date": "2026-12-24T12:00:00+05:45",
       "time": "",
       "seats": 130,
-      "sold": 91,
+      "sold": 95,
       "reserved": 0,
-      "available": 39,
-      "gross": 27300,
-      "occupancy_percent": 70.0
+      "available": 35,
+      "gross": 28500,
+      "occupancy_percent": 73.08
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -3022,11 +3020,11 @@
       "date": "2026-12-24T12:30:00+05:45",
       "time": "",
       "seats": 230,
-      "sold": 115,
-      "reserved": 7,
-      "available": 108,
-      "gross": 46300,
-      "occupancy_percent": 53.04
+      "sold": 121,
+      "reserved": 6,
+      "available": 103,
+      "gross": 48050,
+      "occupancy_percent": 55.22
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -3037,45 +3035,41 @@
       "date": "2026-12-24T12:30:00+05:45",
       "time": "",
       "seats": 189,
-      "sold": 64,
-      "reserved": 1,
-      "available": 124,
-      "gross": 28790,
-      "occupancy_percent": 34.39
+      "sold": 65,
+      "reserved": 2,
+      "available": 122,
+      "gross": 30340,
+      "occupancy_percent": 35.45
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "725504:elite-cinemas",
-      "venue": null,
-      "theatre": null,
-      "date": "2026-12-24",
-      "time": null,
-      "seats": 0,
-      "sold": 0,
-      "reserved": 0,
-      "available": 0,
-      "gross": 0,
-      "occupancy_percent": 0,
-      "error": "HTTP 429",
-      "skipped": true
+      "venue": "elite-cinemas",
+      "theatre": "Elite Cinemas - Hall-2",
+      "date": "2026-12-24T12:00:00+05:45",
+      "time": "",
+      "seats": 143,
+      "sold": 22,
+      "reserved": 23,
+      "available": 98,
+      "gross": 13600,
+      "occupancy_percent": 31.47
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
       "movie_name": "King",
       "show_id": "11019:suvakamna-cinemas",
-      "venue": null,
-      "theatre": null,
-      "date": "2026-12-24",
-      "time": null,
-      "seats": 0,
-      "sold": 0,
-      "reserved": 0,
-      "available": 0,
-      "gross": 0,
-      "occupancy_percent": 0,
-      "error": "HTTP 429",
-      "skipped": true
+      "venue": "suvakamna-cinemas",
+      "theatre": "Shuvakamana Cinema - Hall-A",
+      "date": "2026-12-24T12:00:00+05:45",
+      "time": "",
+      "seats": 190,
+      "sold": 35,
+      "reserved": 21,
+      "available": 134,
+      "gross": 14000,
+      "occupancy_percent": 29.47
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -3086,11 +3080,11 @@
       "date": "2026-12-24T12:00:00+05:45",
       "time": "",
       "seats": 75,
-      "sold": 0,
+      "sold": 1,
       "reserved": 2,
-      "available": 73,
-      "gross": 500,
-      "occupancy_percent": 2.67
+      "available": 72,
+      "gross": 750,
+      "occupancy_percent": 4.0
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -3101,11 +3095,11 @@
       "date": "2026-12-24T12:00:00+05:45",
       "time": "",
       "seats": 133,
-      "sold": 52,
+      "sold": 59,
       "reserved": 2,
-      "available": 79,
-      "gross": 13500,
-      "occupancy_percent": 40.6
+      "available": 72,
+      "gross": 15250,
+      "occupancy_percent": 45.86
     },
     {
       "movie_id": "Jmo6gf36U593Z6LLcowMpm",
@@ -3116,11 +3110,11 @@
       "date": "2026-12-24T12:00:00+05:45",
       "time": "",
       "seats": 378,
-      "sold": 17,
-      "reserved": 26,
-      "available": 335,
-      "gross": 12400,
-      "occupancy_percent": 11.38
+      "sold": 31,
+      "reserved": 23,
+      "available": 324,
+      "gross": 15400,
+      "occupancy_percent": 14.29
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -3131,11 +3125,11 @@
       "date": "2026-12-24T12:30:00+05:45",
       "time": "",
       "seats": 67,
-      "sold": 25,
-      "reserved": 2,
-      "available": 40,
-      "gross": 16050,
-      "occupancy_percent": 40.3
+      "sold": 22,
+      "reserved": 1,
+      "available": 44,
+      "gross": 12650,
+      "occupancy_percent": 34.33
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -3146,11 +3140,11 @@
       "date": "2026-12-24T12:30:00+05:45",
       "time": "",
       "seats": 129,
-      "sold": 27,
+      "sold": 32,
       "reserved": 0,
-      "available": 102,
-      "gross": 16710,
-      "occupancy_percent": 20.93
+      "available": 97,
+      "gross": 19560,
+      "occupancy_percent": 24.81
     },
     {
       "movie_id": "diZuA84kaVpARivdEZhLz5",
@@ -3161,11 +3155,11 @@
       "date": "2026-12-24T12:00:00+05:45",
       "time": "",
       "seats": 151,
-      "sold": 39,
+      "sold": 43,
       "reserved": 0,
-      "available": 112,
-      "gross": 14250,
-      "occupancy_percent": 25.83
+      "available": 108,
+      "gross": 15750,
+      "occupancy_percent": 28.48
     },
     {
       "movie_id": "JvBkzC6DEAPfPUzMjzku8t",
@@ -3176,28 +3170,371 @@
       "date": "2026-12-24T12:30:00+05:45",
       "time": "",
       "seats": 183,
-      "sold": 2,
+      "sold": 4,
       "reserved": 0,
-      "available": 181,
-      "gross": 880,
-      "occupancy_percent": 1.09
+      "available": 179,
+      "gross": 1760,
+      "occupancy_percent": 2.19
     },
     {
       "movie_id": "QfmNd5e2Xk7Ysy8WyoayKE",
       "movie_name": "Ramayana: Rise of Legend",
       "show_id": "210945:qfx-guna-cinema",
-      "venue": null,
-      "theatre": null,
-      "date": "2026-12-24",
-      "time": null,
-      "seats": 0,
+      "venue": "qfx-guna-cinema",
+      "theatre": "QFX Guna Cinema - AUDI 8",
+      "date": "2026-12-24T12:45:00+05:45",
+      "time": "",
+      "seats": 85,
+      "sold": 24,
+      "reserved": 0,
+      "available": 61,
+      "gross": 10560,
+      "occupancy_percent": 28.24
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "210472:qfx-chhaya",
+      "venue": "qfx-chhaya",
+      "theatre": "QFX Chhaya - AUDI 2",
+      "date": "2026-12-24T13:45:00+05:45",
+      "time": "",
+      "seats": 150,
+      "sold": 98,
+      "reserved": 2,
+      "available": 50,
+      "gross": 56000,
+      "occupancy_percent": 66.67
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "shw_xSTNd4uIkF2mzP1vsr4xY8:big-movies-updated",
+      "venue": "big-movies-updated",
+      "theatre": "Big movies - Audi 3",
+      "date": "2026-12-24T13:30:00+05:45",
+      "time": "",
+      "seats": 349,
+      "sold": 143,
+      "reserved": 20,
+      "available": 186,
+      "gross": 80685,
+      "occupancy_percent": 46.7
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "210502:qfx-durbar",
+      "venue": "qfx-durbar",
+      "theatre": "QFX Durbar - AUDI 02",
+      "date": "2026-12-24T13:45:00+05:45",
+      "time": "",
+      "seats": 51,
+      "sold": 45,
+      "reserved": 1,
+      "available": 5,
+      "gross": 64400,
+      "occupancy_percent": 90.2
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "47074178-3fd7-437c-a459-ac5a11799d31:ini-cinemas-nb-center",
+      "venue": "ini-cinemas-nb-center",
+      "theatre": "iNi NB Center - Audi - 2 DTS: X",
+      "date": "2026-12-24T13:45:00+05:45",
+      "time": "",
+      "seats": 210,
+      "sold": 69,
+      "reserved": 0,
+      "available": 141,
+      "gross": 31740,
+      "occupancy_percent": 32.86
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "210360:qfx-civil",
+      "venue": "qfx-civil",
+      "theatre": "QFX Civil - AUDI 03",
+      "date": "2026-12-24T13:45:00+05:45",
+      "time": "",
+      "seats": 259,
+      "sold": 149,
+      "reserved": 17,
+      "available": 93,
+      "gross": 82660,
+      "occupancy_percent": 64.09
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "6258:kirtipur-cineplex",
+      "venue": "kirtipur-cineplex",
+      "theatre": "Kirtipur Cineplex - Audi-2",
+      "date": "2026-12-24T13:00:00+05:45",
+      "time": "",
+      "seats": 101,
+      "sold": 10,
+      "reserved": 1,
+      "available": 90,
+      "gross": 3850,
+      "occupancy_percent": 10.89
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "32174:one-cinemas-new-baneshwor",
+      "venue": "one-cinemas-new-baneshwor",
+      "theatre": "One Cinemas New Baneshwor - Audi 1",
+      "date": "2026-12-24T13:45:00+05:45",
+      "time": "",
+      "seats": 208,
+      "sold": 128,
+      "reserved": 3,
+      "available": 77,
+      "gross": 62225,
+      "occupancy_percent": 62.98
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "78423:fcube",
+      "venue": "fcube",
+      "theatre": "FCube Cinemas - Cube 3",
+      "date": "2026-12-24T13:30:00+05:45",
+      "time": "",
+      "seats": 212,
+      "sold": 108,
+      "reserved": 23,
+      "available": 81,
+      "gross": 77660,
+      "occupancy_percent": 61.79
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "30725:ck-cinemas",
+      "venue": "ck-cinemas",
+      "theatre": "Ck Cinemas - Audi 1",
+      "date": "2026-12-24T13:15:00+05:45",
+      "time": "",
+      "seats": 216,
+      "sold": 73,
+      "reserved": 3,
+      "available": 140,
+      "gross": 30600,
+      "occupancy_percent": 35.19
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "269:midtown",
+      "venue": "midtown",
+      "theatre": "MidTown Cinemas - West Hall",
+      "date": "2026-12-24T13:30:00+05:45",
+      "time": "",
+      "seats": 172,
+      "sold": 99,
+      "reserved": 0,
+      "available": 73,
+      "gross": 43560,
+      "occupancy_percent": 57.56
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "210318:chitwan-cineplex",
+      "venue": "chitwan-cineplex",
+      "theatre": "QFX Cinemas CG Mall - SCREEN 1",
+      "date": "2026-12-24T13:00:00+05:45",
+      "time": "",
+      "seats": 219,
+      "sold": 115,
+      "reserved": 12,
+      "available": 92,
+      "gross": 48260,
+      "occupancy_percent": 57.99
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "210484:qfx-jalma",
+      "venue": "qfx-jalma",
+      "theatre": "QFX Jalma, Narayangarh - AUDI 2",
+      "date": "2026-12-24T13:30:00+05:45",
+      "time": "",
+      "seats": 265,
+      "sold": 89,
+      "reserved": 22,
+      "available": 154,
+      "gross": 42180,
+      "occupancy_percent": 41.89
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "2197f0d8-faef-4bca-9b00-67d0874a3052:ini-qbox-butwal",
+      "venue": "ini-qbox-butwal",
+      "theatre": "iNi Butwal - Audi - 1",
+      "date": "2026-12-24T13:45:00+05:45",
+      "time": "",
+      "seats": 196,
+      "sold": 85,
+      "reserved": 0,
+      "available": 111,
+      "gross": 29750,
+      "occupancy_percent": 43.37
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "41685:dmax-cinemas",
+      "venue": "dmax-cinemas",
+      "theatre": "D-Max Cinemas - Audi-1",
+      "date": "2026-12-24T13:00:00+05:45",
+      "time": "",
+      "seats": 204,
+      "sold": 134,
+      "reserved": 3,
+      "available": 67,
+      "gross": 43900,
+      "occupancy_percent": 67.16
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "shw_F84zjkeWJLNKdQgZeXoubj:central-multiplex",
+      "venue": "central-multiplex",
+      "theatre": "Central Multiplex - Screen 1",
+      "date": "2026-12-24T13:15:00+05:45",
+      "time": "",
+      "seats": 230,
+      "sold": 61,
+      "reserved": 8,
+      "available": 161,
+      "gross": 27300,
+      "occupancy_percent": 30.0
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "210311:qfx-cineflix-itahari",
+      "venue": "qfx-cineflix-itahari",
+      "theatre": "QFX Cineflix, Itahari - Audi 2",
+      "date": "2026-12-24T13:15:00+05:45",
+      "time": "",
+      "seats": 134,
+      "sold": 65,
+      "reserved": 0,
+      "available": 69,
+      "gross": 20900,
+      "occupancy_percent": 48.51
+    },
+    {
+      "movie_id": "Jmo6gf36U593Z6LLcowMpm",
+      "movie_name": "King",
+      "show_id": "150818:cdc-cinemas",
+      "venue": "cdc-cinemas",
+      "theatre": "CDC Cinemas - Cine Dine",
+      "date": "2026-12-24T13:15:00+05:45",
+      "time": "",
+      "seats": 60,
+      "sold": 12,
+      "reserved": 8,
+      "available": 40,
+      "gross": 13000,
+      "occupancy_percent": 33.33
+    },
+    {
+      "movie_id": "diZuA84kaVpARivdEZhLz5",
+      "movie_name": "Avengers: Doomsday",
+      "show_id": "78419:fcube",
+      "venue": "fcube",
+      "theatre": "FCube Cinemas - Cube 1",
+      "date": "2026-12-24T13:40:00+05:45",
+      "time": "",
+      "seats": 210,
+      "sold": 104,
+      "reserved": 23,
+      "available": 83,
+      "gross": 40640,
+      "occupancy_percent": 60.48
+    },
+    {
+      "movie_id": "diZuA84kaVpARivdEZhLz5",
+      "movie_name": "Avengers: Doomsday",
+      "show_id": "15408:infinity-movies",
+      "venue": "infinity-movies",
+      "theatre": "Infinity Movies - Audi 2",
+      "date": "2026-12-24T13:30:00+05:45",
+      "time": "",
+      "seats": 154,
+      "sold": 13,
+      "reserved": 4,
+      "available": 137,
+      "gross": 5100,
+      "occupancy_percent": 11.04
+    },
+    {
+      "movie_id": "diZuA84kaVpARivdEZhLz5",
+      "movie_name": "Avengers: Doomsday",
+      "show_id": "260:midtown",
+      "venue": "midtown",
+      "theatre": "MidTown Cinemas - East Hall",
+      "date": "2026-12-24T13:15:00+05:45",
+      "time": "",
+      "seats": 178,
+      "sold": 42,
+      "reserved": 8,
+      "available": 128,
+      "gross": 24000,
+      "occupancy_percent": 28.09
+    },
+    {
+      "movie_id": "diZuA84kaVpARivdEZhLz5",
+      "movie_name": "Avengers: Doomsday",
+      "show_id": "6409:friends-cinemas-illam",
+      "venue": "friends-cinemas-illam",
+      "theatre": "Friends Cinemas - Illam - Audi 1",
+      "date": "2026-12-24T13:30:00+05:45",
+      "time": "",
+      "seats": 188,
       "sold": 0,
       "reserved": 0,
-      "available": 0,
+      "available": 188,
       "gross": 0,
-      "occupancy_percent": 0,
-      "error": "HTTP 429",
-      "skipped": true
+      "occupancy_percent": 0.0
+    },
+    {
+      "movie_id": "diZuA84kaVpARivdEZhLz5",
+      "movie_name": "Avengers: Doomsday",
+      "show_id": "210666:pokhara-cineplex",
+      "venue": "pokhara-cineplex",
+      "theatre": "QFX Cinemas Trade Mall - AUDI 2",
+      "date": "2026-12-24T13:45:00+05:45",
+      "time": "",
+      "seats": 231,
+      "sold": 28,
+      "reserved": 0,
+      "available": 203,
+      "gross": 11760,
+      "occupancy_percent": 12.12
+    },
+    {
+      "movie_id": "9wxY84FMNU6pjAPjZJQGU4",
+      "movie_name": "Avengers: Doomsday - Hindi",
+      "show_id": "210657:qfx-guna-cinema",
+      "venue": "qfx-guna-cinema",
+      "theatre": "QFX Guna Cinema - Audi 02",
+      "date": "2026-12-24T13:15:00+05:45",
+      "time": "",
+      "seats": 98,
+      "sold": 1,
+      "reserved": 0,
+      "available": 97,
+      "gross": 520,
+      "occupancy_percent": 1.02
     }
   ]
 }
