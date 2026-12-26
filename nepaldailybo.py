@@ -538,9 +538,25 @@ OUT_DIR = "Nepal Boxoffice"
 
 MAX_WORKERS = 10
 MAX_RETRIES = 5
-TIMEOUT = 15
+TIMEOUT = 20
 GLOBAL_COOLDOWN_SEC = 6
 FALLBACK_FILES = 7                              # Saved days used if movie list fails
+
+# Use one persistent session for all Khalti requests. This keeps cookies
+# and connection state consistent across movie-list, movie-info and showinfo.
+KHALTI_SESSION = requests.Session()
+KHALTI_HEADERS = {
+    "accept": "application/json, text/plain, */*",
+    "accept-language": "en-US,en;q=0.9",
+    "origin": "https://web.khalti.com",
+    "referer": "https://web.khalti.com/",
+    "user-agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+}
+KHALTI_SESSION.headers.update(KHALTI_HEADERS)
 
 #########################################
 # ATOMIC JSON WRITE
@@ -561,6 +577,28 @@ def atomic_dump(path, data):
 def log(msg):
     ts = datetime.now(IST).strftime("%H:%M:%S")
     print(f"[{ts}] {msg}", flush=True)
+
+#########################################
+# KHALTI SESSION WARM-UP
+#########################################
+
+def warm_up_khalti_session():
+    """
+    Visit Khalti's web frontend once so the session can receive any
+    first-party cookies required by its API gateway.
+    """
+    log("🌐 Initializing Khalti web session...")
+    try:
+        response = KHALTI_SESSION.get(
+            "https://web.khalti.com/",
+            timeout=TIMEOUT,
+            allow_redirects=True,
+        )
+        log(f"✅ Khalti session initialized (HTTP {response.status_code})")
+    except requests.RequestException as e:
+        # The API request may still work without frontend cookies.
+        log(f"⚠ Session warm-up failed; continuing with API request: {e}")
+
 
 #########################################
 # TOKEN (FETCH ONLY ONCE)
@@ -641,11 +679,18 @@ def random_device_id():
 def safe_request(method, url, **kwargs):
     retries = MAX_RETRIES
 
+    # Merge per-request headers with the persistent browser-style defaults.
+    request_headers = dict(KHALTI_HEADERS)
+    request_headers.update(kwargs.pop("headers", {}) or {})
+    kwargs["headers"] = request_headers
+
     while True:
         wait_if_global_cooldown()
 
         try:
-            r = requests.request(method, url, timeout=TIMEOUT, **kwargs)
+            r = KHALTI_SESSION.request(
+                method, url, timeout=TIMEOUT, **kwargs
+            )
 
             if r.status_code == 429:
                 trigger_global_cooldown()
@@ -730,9 +775,7 @@ def fetch_show_summary(movie_id, movie_name, show_id):
             "content-type": "application/json",
             "deviceid": random_device_id(),
             "origin": "https://web.khalti.com",
-            "referer": "https://web.khalti.com",
-            "user-agent": random_user_agent(),
-            "x-forwarded-for": random_ip(),
+            "referer": "https://web.khalti.com/",
         }
 
         payload = {"show_id": show_id, "new_layout": False}
@@ -887,8 +930,8 @@ def extract_movies(data):
 def fetch_movie_list():
     log("📥 Fetching movie list...")
     try:
-        r = safe_request("GET", MOVIE_LIST_URL,
-                         headers={"accept": "application/json"})
+        # Same persistent session and headers used by the other Khalti APIs.
+        r = safe_request("GET", MOVIE_LIST_URL)
         data = parse_json(r, "movie list", allow_list=True)
         movies = extract_movies(data)
         if not movies:
@@ -913,7 +956,11 @@ def fetch_movie_list():
 def process_single_movie(movie_id, movie_name):
     log(f"\n🎥 Processing: {movie_name}")
 
-    r = safe_request("GET", MOVIE_INFO_URL.format(movie_id=movie_id))
+    r = safe_request(
+        "GET",
+        MOVIE_INFO_URL.format(movie_id=movie_id),
+        headers={"referer": "https://web.khalti.com/"},
+    )
     movie_json = parse_json(r, "movie-info")
 
     theatres = movie_json.get("theatres", [])
@@ -1056,6 +1103,7 @@ def main():
         except:
             log("⚠ Old DB corrupted, starting fresh")
 
+    warm_up_khalti_session()
     init_token_once()
 
     movie_list = fetch_movie_list()
