@@ -516,6 +516,7 @@ import json
 import os
 import sys
 import threading
+import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -542,21 +543,83 @@ TIMEOUT = 20
 GLOBAL_COOLDOWN_SEC = 6
 FALLBACK_FILES = 7                              # Saved days used if movie list fails
 
-# Use one persistent session for all Khalti requests. This keeps cookies
-# and connection state consistent across movie-list, movie-info and showinfo.
-KHALTI_SESSION = requests.Session()
-KHALTI_HEADERS = {
-    "accept": "application/json, text/plain, */*",
-    "accept-language": "en-US,en;q=0.9",
-    "origin": "https://web.khalti.com",
-    "referer": "https://web.khalti.com/",
-    "user-agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
-    ),
-}
-KHALTI_SESSION.headers.update(KHALTI_HEADERS)
+# Khalti requests use Node.js fetch, matching the HTTP client in the
+# JavaScript scraper that was confirmed to work locally. Python requests
+# remains in use only for the separate token endpoint.
+NODE_FETCH_SCRIPT = r"""
+let input = '';
+process.stdin.setEncoding('utf8');
+process.stdin.on('data', chunk => input += chunk);
+process.stdin.on('end', async () => {
+  try {
+    const req = JSON.parse(input);
+    const options = { method: req.method, headers: req.headers || {} };
+    if (req.body !== null && req.body !== undefined) options.body = req.body;
+
+    // Prefer node-fetch, which is used by the user's working local script.
+    // Fall back to Node's built-in fetch when node-fetch is not installed.
+    let fetchImpl = globalThis.fetch;
+    try {
+      const nodeFetchModule = await import('node-fetch');
+      fetchImpl = nodeFetchModule.default;
+    } catch (_) {}
+
+    const response = await fetchImpl(req.url, options);
+    const body = await response.text();
+    process.stdout.write(JSON.stringify({
+      status: response.status,
+      headers: Object.fromEntries(response.headers.entries()),
+      body
+    }));
+  } catch (error) {
+    process.stderr.write(String(error && error.stack || error));
+    process.exitCode = 1;
+  }
+});
+"""
+
+
+class NodeFetchResponse:
+    def __init__(self, payload):
+        self.status_code = payload["status"]
+        self.headers = payload.get("headers", {})
+        self.text = payload.get("body", "")
+        self.ok = 200 <= self.status_code < 300
+
+    def json(self):
+        return json.loads(self.text)
+
+    def raise_for_status(self):
+        if not self.ok:
+            raise RuntimeError(f"HTTP {self.status_code}: {self.text[:300]}")
+
+
+def khalti_fetch(method, url, headers=None, json_body=None):
+    """Make a Khalti API call using node-fetch when available, like the working JS script."""
+    request_data = {
+        "method": method.upper(),
+        "url": url,
+        "headers": headers or {},
+        "body": json.dumps(json_body) if json_body is not None else None,
+    }
+    result = subprocess.run(
+        ["node", "-e", NODE_FETCH_SCRIPT],
+        input=json.dumps(request_data),
+        text=True,
+        capture_output=True,
+        timeout=TIMEOUT + 10,
+        check=False,
+    )
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout or "Unknown Node fetch error").strip()
+        raise RuntimeError(f"Node fetch failed: {detail[:500]}")
+    try:
+        return NodeFetchResponse(json.loads(result.stdout))
+    except (ValueError, KeyError) as exc:
+        raise RuntimeError(
+            f"Could not decode Node fetch response: {result.stdout[:500]}"
+        ) from exc
+
 
 #########################################
 # ATOMIC JSON WRITE
@@ -577,28 +640,6 @@ def atomic_dump(path, data):
 def log(msg):
     ts = datetime.now(IST).strftime("%H:%M:%S")
     print(f"[{ts}] {msg}", flush=True)
-
-#########################################
-# KHALTI SESSION WARM-UP
-#########################################
-
-def warm_up_khalti_session():
-    """
-    Visit Khalti's web frontend once so the session can receive any
-    first-party cookies required by its API gateway.
-    """
-    log("🌐 Initializing Khalti web session...")
-    try:
-        response = KHALTI_SESSION.get(
-            "https://web.khalti.com/",
-            timeout=TIMEOUT,
-            allow_redirects=True,
-        )
-        log(f"✅ Khalti session initialized (HTTP {response.status_code})")
-    except requests.RequestException as e:
-        # The API request may still work without frontend cookies.
-        log(f"⚠ Session warm-up failed; continuing with API request: {e}")
-
 
 #########################################
 # TOKEN (FETCH ONLY ONCE)
@@ -677,42 +718,48 @@ def random_device_id():
 
 
 def safe_request(method, url, **kwargs):
+    """Retry Khalti API calls using Node fetch, not Python requests."""
     retries = MAX_RETRIES
+    headers = kwargs.pop("headers", {}) or {}
+    json_body = kwargs.pop("json", None)
 
-    # Merge per-request headers with the persistent browser-style defaults.
-    request_headers = dict(KHALTI_HEADERS)
-    request_headers.update(kwargs.pop("headers", {}) or {})
-    kwargs["headers"] = request_headers
+    if kwargs:
+        raise TypeError(f"Unsupported request options: {', '.join(kwargs)}")
 
     while True:
         wait_if_global_cooldown()
-
         try:
-            r = KHALTI_SESSION.request(
-                method, url, timeout=TIMEOUT, **kwargs
+            response = khalti_fetch(
+                method, url, headers=headers, json_body=json_body
             )
 
-            if r.status_code == 429:
+            if response.status_code == 429:
                 trigger_global_cooldown()
                 if retries <= 0:
-                    raise Exception("HTTP 429")
+                    raise RuntimeError("HTTP 429: rate limited")
                 retries -= 1
                 continue
 
-            if not r.ok:
-                if retries <= 0:
-                    r.raise_for_status()
+            if response.status_code >= 500 and retries > 0:
+                retries -= 1
                 time.sleep(1.5)
-                retries -= 1
                 continue
 
-            return r
+            if not response.ok:
+                response.raise_for_status()
 
-        except (requests.ConnectionError, requests.Timeout):
+            return response
+
+        except (subprocess.TimeoutExpired, OSError, RuntimeError) as exc:
+            # Do not retry a WAF rejection: repeated identical requests will
+            # not fix it and can make the source block more persistent.
+            message = str(exc).lower()
+            if "request rejected" in message or "requested url was rejected" in message:
+                raise
             if retries <= 0:
                 raise
-            time.sleep(1.5)
             retries -= 1
+            time.sleep(1.5)
 
 #########################################
 # SAFE JSON (server can send HTML/text with status 200)
@@ -775,7 +822,8 @@ def fetch_show_summary(movie_id, movie_name, show_id):
             "content-type": "application/json",
             "deviceid": random_device_id(),
             "origin": "https://web.khalti.com",
-            "referer": "https://web.khalti.com/",
+            "referer": "https://web.khalti.com",
+            "user-agent": random_user_agent(),
         }
 
         payload = {"show_id": show_id, "new_layout": False}
@@ -930,7 +978,7 @@ def extract_movies(data):
 def fetch_movie_list():
     log("📥 Fetching movie list...")
     try:
-        # Same persistent session and headers used by the other Khalti APIs.
+        # Match the working Node.js scraper: plain fetch(GET), no extra headers.
         r = safe_request("GET", MOVIE_LIST_URL)
         data = parse_json(r, "movie list", allow_list=True)
         movies = extract_movies(data)
@@ -956,11 +1004,8 @@ def fetch_movie_list():
 def process_single_movie(movie_id, movie_name):
     log(f"\n🎥 Processing: {movie_name}")
 
-    r = safe_request(
-        "GET",
-        MOVIE_INFO_URL.format(movie_id=movie_id),
-        headers={"referer": "https://web.khalti.com/"},
-    )
+    # Match the uploaded working JavaScript: fetch(url) with default GET options.
+    r = safe_request("GET", MOVIE_INFO_URL.format(movie_id=movie_id))
     movie_json = parse_json(r, "movie-info")
 
     theatres = movie_json.get("theatres", [])
@@ -1103,7 +1148,6 @@ def main():
         except:
             log("⚠ Old DB corrupted, starting fresh")
 
-    warm_up_khalti_session()
     init_token_once()
 
     movie_list = fetch_movie_list()
