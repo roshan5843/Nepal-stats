@@ -1,188 +1,78 @@
-# name: Nepal Boxoffice Scraper
-# 
-# on:
-#   schedule:
-#     - cron: "0 * * * *"   # ⏰ every 60 minutes
-#   workflow_dispatch:      # manual run
-# 
-# # ✅ REQUIRED for git push
-# permissions:
-#   contents: write
-#   
-# # ✅ Ek time pe sirf ek job chalega (no race on push)
-# concurrency:
-#   group: nepal-boxoffice-main
-#   cancel-in-progress: false
-# 
-# jobs:
-#   run:
-#     runs-on: ubuntu-latest
-# 
-#     steps:
-#     - name: Checkout repository
-#       uses: actions/checkout@v4
-#       with:
-#         fetch-depth: 0  # required for rebase & push
-# 
-#     - name: Set up Python
-#       uses: actions/setup-python@v4
-#       with:
-#         python-version: "3.11"
-# 
-#     - name: Install dependencies
-#       run: |
-#         pip install requests
-# 
-#     - name: Run Nepal Boxoffice Script
-#       run: |
-#         echo "🚀 Running Nepal Boxoffice Script..."
-#         python "nepaldailybo.py"
-# 
-#     - name: Check for changes
-#       id: check_changes
-#       run: |
-#         if [[ -n $(git status --porcelain) ]]; then
-#           echo "changes_detected=true" >> $GITHUB_ENV
-#         else
-#           echo "changes_detected=false" >> $GITHUB_ENV
-#         fi
-# 
-#     - name: Commit & Push Results (with retry)
-#       if: env.changes_detected == 'true'
-#       run: |
-#         git config --global user.name "GitHub Bot"
-#         git config --global user.email "actions@github.com"
-# 
-#         git add .
-# 
-#         # safe commit (skip if nothing staged somehow)
-#         git commit -m "📊 Auto-update: Nepal Boxoffice ($(date '+%d-%m-%Y %I:%M %p'))" || echo "No changes to commit"
-# 
-#         # ✅ retry logic: pull --rebase + push (max 3 times)
-#         for i in 1 2 3; do
-#           echo "🔄 Attempt $i to pull --rebase & push..."
-#           if git pull --rebase && git push; then
-#             echo "✅ Push success on attempt $i"
-#             break
-#           else
-#             echo "⚠️ Push failed on attempt $i"
-#             if [ "$i" -eq 3 ]; then
-#               echo "❌ Giving up after 3 attempts"
-#               exit 1
-#             fi
-#             sleep 10
-#           fi
-#         done
+name: Nepal Boxoffice Scraper
 
+on:
+  schedule:
+    - cron: "0 * * * *"   # ⏰ every 60 minutes
+  workflow_dispatch:      # manual run
 
-# name: Nepal Boxoffice Scraper + MongoDB Sync
+# ✅ REQUIRED for git push
+permissions:
+  contents: write
+  
+# ✅ Ek time pe sirf ek job chalega (no race on push)
+concurrency:
+  group: nepal-boxoffice-main
+  cancel-in-progress: false
 
-# on:
-#   workflow_dispatch:
-#     inputs:
-#       retry:
-#         description: "Internal retry counter (leave empty)"
-#         required: false
-#         default: "0"
-#   repository_dispatch:
-#     types: [run-daily-nepal]
-#   schedule:
-#     - cron: "17 * * * *"    # fallback only — external cron is primary
+jobs:
+  run:
+    runs-on: ubuntu-latest
 
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0  # required for rebase & push
 
-# # ✅ REQUIRED for git push
-# permissions:
-#   contents: write
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.11"
 
+    - name: Install dependencies
+      run: |
+        pip install requests
 
-# # ✅ One job at a time (no race conditions)
-# concurrency:
-#   group: nepal-boxoffice-main
-#   cancel-in-progress: false
+    - name: Run Nepal Boxoffice Script
+      run: |
+        echo "🚀 Running Nepal Boxoffice Script..."
+        python "nepaldailybo.py"
 
-# jobs:
-#   scrape-and-sync:
-#     runs-on: ubuntu-latest
-#     timeout-minutes: 30
+    - name: Check for changes
+      id: check_changes
+      run: |
+        if [[ -n $(git status --porcelain) ]]; then
+          echo "changes_detected=true" >> $GITHUB_ENV
+        else
+          echo "changes_detected=false" >> $GITHUB_ENV
+        fi
 
-#     steps:
-#     - name: 🧾 Checkout repository
-#       uses: actions/checkout@v4
-#       with:
-#         fetch-depth: 0
+    - name: Commit & Push Results (with retry)
+      if: env.changes_detected == 'true'
+      run: |
+        git config --global user.name "GitHub Bot"
+        git config --global user.email "actions@github.com"
 
-#     - name: 🐍 Set up Python
-#       uses: actions/setup-python@v5
-#       with:
-#         python-version: "3.11"
-#         cache: 'pip'
+        git add .
 
-#     - name: 📦 Install scraper dependencies
-#       run: |
-#         pip install requests
+        # safe commit (skip if nothing staged somehow)
+        git commit -m "📊 Auto-update: Nepal Boxoffice ($(date '+%d-%m-%Y %I:%M %p'))" || echo "No changes to commit"
 
-#     - name: 🚀 Run Nepal Boxoffice Script
-#       run: |
-#         echo "🚀 Running Nepal Boxoffice Script..."
-#         python nepaldailybo.py
-
-#     - name: 🔍 Check for changes
-#       id: check_changes
-#       run: |
-#         if [[ -n $(git status --porcelain) ]]; then
-#           echo "changes_detected=true" >> $GITHUB_ENV
-#         else
-#           echo "changes_detected=false" >> $GITHUB_ENV
-#         fi
-
-#     - name: 💾 Commit & Push Results (with retry)
-#       if: env.changes_detected == 'true'
-#       run: |
-#         git config --global user.name "GitHub Bot"
-#         git config --global user.email "actions@github.com"
-
-#         git add .
-
-#         git commit -m "📊 Auto-update: Nepal Boxoffice ($(date '+%d-%m-%Y %I:%M %p'))" || echo "No changes to commit"
-
-#         # ✅ Retry logic: pull --rebase + push (max 3 times)
-#         for i in 1 2 3; do
-#           echo "🔄 Attempt $i to pull --rebase & push..."
-#           if git pull --rebase && git push; then
-#             echo "✅ Push success on attempt $i"
-#             break
-#           else
-#             echo "⚠️ Push failed on attempt $i"
-#             if [ "$i" -eq 3 ]; then
-#               echo "❌ Giving up after 3 attempts"
-#               exit 1
-#             fi
-#             sleep 10
-#           fi
-#         done
-
-#     # ✨✨✨ BUILT-IN MONGODB SYNC (DETAILED ONLY) ✨✨✨
-#     - name: 📦 Install MongoDB dependencies
-#       run: |
-#         pip install pymongo dnspython pytz
-
-#     - name: 🔄 Sync Nepal Detailed Data to MongoDB
-#       if: success()
-#       env:
-#         MONGODB_URI: ${{ secrets.MONGODB_URI }}
-#         MONGODB_DATABASE: ${{ secrets.MONGODB_DATABASE }}
-#       run: |
-#         python mongodb/sync_nepal.py
-
-#     - name: 📊 Final Summary
-#       if: always()
-#       run: |
-#         echo "================================"
-#         echo "Nepal Boxoffice Workflow Complete"
-#         echo "================================"
-#         echo "Time: $(date +'%Y-%m-%d %H:%M IST')"
-#         echo "Status: ${{ job.status }}"
-
+        # ✅ retry logic: pull --rebase + push (max 3 times)
+        for i in 1 2 3; do
+          echo "🔄 Attempt $i to pull --rebase & push..."
+          if git pull --rebase && git push; then
+            echo "✅ Push success on attempt $i"
+            break
+          else
+            echo "⚠️ Push failed on attempt $i"
+            if [ "$i" -eq 3 ]; then
+              echo "❌ Giving up after 3 attempts"
+              exit 1
+            fi
+            sleep 10
+          fi
+        done
 
 
 name: Nepal Boxoffice Scraper + MongoDB Sync
@@ -194,16 +84,18 @@ on:
         description: "Internal retry counter (leave empty)"
         required: false
         default: "0"
-
   repository_dispatch:
     types: [run-daily-nepal]
-
   schedule:
-    - cron: "17 * * * *" # Fallback only — external cron is primary
+    - cron: "17 * * * *"    # fallback only — external cron is primary
 
+
+# ✅ REQUIRED for git push
 permissions:
   contents: write
 
+
+# ✅ One job at a time (no race conditions)
 concurrency:
   group: nepal-boxoffice-main
   cancel-in-progress: false
@@ -214,90 +106,81 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: 🧾 Checkout repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+    - name: 🧾 Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
 
-      # Required because the updated Python scraper uses Node.js fetch
-      - name: 🟢 Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
+    - name: 🐍 Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+        cache: 'pip'
 
-      - name: 🔍 Verify Node.js
-        run: |
-          node --version
-          npm --version
+    - name: 📦 Install scraper dependencies
+      run: |
+        pip install requests
 
-      - name: 🐍 Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+    - name: 🚀 Run Nepal Boxoffice Script
+      run: |
+        echo "🚀 Running Nepal Boxoffice Script..."
+        python nepaldailybo.py
 
-      - name: 📦 Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests pymongo dnspython pytz
+    - name: 🔍 Check for changes
+      id: check_changes
+      run: |
+        if [[ -n $(git status --porcelain) ]]; then
+          echo "changes_detected=true" >> $GITHUB_ENV
+        else
+          echo "changes_detected=false" >> $GITHUB_ENV
+        fi
 
-      - name: 🚀 Run Nepal Boxoffice Script
-        env:
-          PYTHONUNBUFFERED: "1"
-        run: |
-          echo "🚀 Running Nepal Boxoffice Script..."
-          python nepaldailybo.py
+    - name: 💾 Commit & Push Results (with retry)
+      if: env.changes_detected == 'true'
+      run: |
+        git config --global user.name "GitHub Bot"
+        git config --global user.email "actions@github.com"
 
-      - name: 🔍 Check for changes
-        id: check_changes
-        run: |
-          if [[ -n "$(git status --porcelain)" ]]; then
-            echo "changes_detected=true" >> "$GITHUB_ENV"
+        git add .
+
+        git commit -m "📊 Auto-update: Nepal Boxoffice ($(date '+%d-%m-%Y %I:%M %p'))" || echo "No changes to commit"
+
+        # ✅ Retry logic: pull --rebase + push (max 3 times)
+        for i in 1 2 3; do
+          echo "🔄 Attempt $i to pull --rebase & push..."
+          if git pull --rebase && git push; then
+            echo "✅ Push success on attempt $i"
+            break
           else
-            echo "changes_detected=false" >> "$GITHUB_ENV"
-          fi
-
-      - name: 💾 Commit & Push Results (with retry)
-        if: env.changes_detected == 'true'
-        run: |
-          git config --global user.name "GitHub Bot"
-          git config --global user.email "actions@github.com"
-
-          git add .
-
-          git commit -m "📊 Auto-update: Nepal Boxoffice ($(date '+%d-%m-%Y %I:%M %p'))" || echo "No changes to commit"
-
-          for i in 1 2 3; do
-            echo "🔄 Attempt $i to pull --rebase & push..."
-
-            if git pull --rebase && git push; then
-              echo "✅ Push success on attempt $i"
-              break
-            else
-              echo "⚠️ Push failed on attempt $i"
-
-              if [ "$i" -eq 3 ]; then
-                echo "❌ Giving up after 3 attempts"
-                exit 1
-              fi
-
-              sleep 10
+            echo "⚠️ Push failed on attempt $i"
+            if [ "$i" -eq 3 ]; then
+              echo "❌ Giving up after 3 attempts"
+              exit 1
             fi
-          done
+            sleep 10
+          fi
+        done
 
-      - name: 🔄 Sync Nepal Detailed Data to MongoDB
-        if: success()
-        env:
-          MONGODB_URI: ${{ secrets.MONGODB_URI }}
-          MONGODB_DATABASE: ${{ secrets.MONGODB_DATABASE }}
-        run: |
-          python mongodb/sync_nepal.py
+    # ✨✨✨ BUILT-IN MONGODB SYNC (DETAILED ONLY) ✨✨✨
+    - name: 📦 Install MongoDB dependencies
+      run: |
+        pip install pymongo dnspython pytz
 
-      - name: 📊 Final Summary
-        if: always()
-        run: |
-          echo "================================"
-          echo "Nepal Boxoffice Workflow Complete"
-          echo "================================"
-          echo "Time: $(date +'%Y-%m-%d %H:%M UTC')"
-          echo "Status: ${{ job.status }}"
+    - name: 🔄 Sync Nepal Detailed Data to MongoDB
+      if: success()
+      env:
+        MONGODB_URI: ${{ secrets.MONGODB_URI }}
+        MONGODB_DATABASE: ${{ secrets.MONGODB_DATABASE }}
+      run: |
+        python mongodb/sync_nepal.py
+
+    - name: 📊 Final Summary
+      if: always()
+      run: |
+        echo "================================"
+        echo "Nepal Boxoffice Workflow Complete"
+        echo "================================"
+        echo "Time: $(date +'%Y-%m-%d %H:%M IST')"
+        echo "Status: ${{ job.status }}"
+
 
